@@ -1,0 +1,40 @@
+
+{
+  "permissions": {
+    "allow": [
+      "Bash(pwd)",
+      "Bash(ls)",
+      "Bash(ls -la)",
+      "Bash(git status)",
+      "Bash(git diff)",
+      "Bash(git log)",
+      "Bash(python manage.py check)",
+      "Bash(docker compose ps)"
+    ],
+    "ask": [
+      "Edit",
+      "Write",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(pip install *)",
+      "Bash(npm install *)",
+      "Bash(docker compose up *)",
+      "Bash(python manage.py migrate *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./**/.env)",
+      "Read(./.env.*)",
+      "Read(./**/.env.*)",
+      "Edit(./.env)",
+      "Edit(./**/.env)",
+      "Edit(./.env.*)",
+      "Edit(./**/.env.*)",
+      "Bash(rm -rf *)",
+      "Bash(git push --force *)",
+      "Bash(git reset --hard *)",
+      "Bash(docker compose down -v *)"
+    ]
+  }
+}

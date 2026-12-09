@@ -1,0 +1,41 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.default/
+*.sqlite3
+.pytest_cache/
+
+# Django
+staticfiles/
+media/
+
+# Node.js and React
+node_modules/
+dist/
+build/
+npm-debug.log*
+
+# Docker
+postgres_data/
+redis_data/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
