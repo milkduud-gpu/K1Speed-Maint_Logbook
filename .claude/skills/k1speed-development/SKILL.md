@@ -1,6 +1,7 @@
-
+---
 name: k1speed-development
 description: Helps build Django serializers and REST API endpoints for the K1 Speed Maintenance Logbook.
+---
 
 K1 Speed Development Skill
 
