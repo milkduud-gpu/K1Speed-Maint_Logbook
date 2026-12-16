@@ -77,3 +77,99 @@ Setup instructions will be added once the Docker Compose configuration is comple
 Sensitive credentials are stored in environment variables and are excluded from version control.
 
 This is an educational project inspired by kart maintenance operations.
+
+
+## Security Considerations
+
+### Email Enumeration — Accepted Risk (H5)
+
+The registration endpoint returns a validation error when
+an email address already exists. This may allow an
+unauthenticated individual to determine whether an email
+address is registered.
+
+This risk is accepted for the current scope of the
+K1 Speed Digital Maintenance Logbook.
+
+#### Existing Mitigations
+
+- Registration rate limit: 5 requests per hour per client IP.
+- Login rate limit: 5 requests per minute per client IP.
+- Manager approval required before employees can access
+  protected resources.
+- Generic invalid-credentials responses during login.
+- Case-insensitive email uniqueness enforced by PostgreSQL.
+
+#### Known Limitations
+
+- Rate limiting reduces but does not eliminate enumeration.
+- Distributed requests may bypass per-IP rate limits.
+- Email ownership verification is not currently implemented.
+
+#### Future Improvements
+
+- Implement email ownership verification.
+- Return indistinguishable registration responses for
+  existing and new email addresses.
+- Implement additional abuse monitoring and prevention.
+
+
+
+
+Status: Accepted and documented.
+
+### JWT Token Security
+
+Access tokens expire after 15 minutes.
+Refresh tokens expire after 24 hours.
+
+- Logout blacklists the submitted refresh token.
+- Password changes invalidate previously issued access
+  tokens through SimpleJWT's CHECK_REVOKE_TOKEN setting
+  and blacklist existing refresh tokens.
+- Email changes blacklist existing refresh tokens.
+- Employee deactivation prevents further authenticated
+  access and blacklists existing refresh tokens.
+- Role changes are enforced using current database
+  permissions.
+
+#### Known Limitations
+
+- Existing access tokens may remain valid until expiration
+  following logout or an email change.
+- Email ownership verification is not implemented.
+- Simultaneous token issuance and revocation scenarios
+  have not been fully tested.
+
+### Password Change Rate Limiting
+
+- Password change requests are limited to 5 per minute
+  per authenticated employee.
+- Requests exceeding this limit return HTTP 429.
+- Concurrent rate limiting across production workers
+  remains to be tested.
+
+### Deferred Security Improvements — Phase 12
+
+
+#### M2 — Reverse Proxy Rate Limiting
+
+- Configure DRF NUM_PROXIES for the production proxy setup.
+- Configure Nginx to prevent spoofed forwarded IP addresses.
+- Verify that clients have independent IP-based rate limits.
+- Test rate limiting across multiple Gunicorn workers using Redis.
+
+#### L4 — Browsable API
+
+- Retain the DRF browsable API during local development.
+- Restrict production API responses to JSON.
+
+#### Production Security
+
+- Configure HTTPS and SSL redirects.
+- Configure secure cookies and HSTS.
+- Configure trusted proxy headers.
+- Restrict direct access to backend services.
+- Verify production environment variables and DEBUG=False.
+
+Status: Deferred until Phase 12 — AWS Deployment.
