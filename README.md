@@ -173,3 +173,16 @@ Refresh tokens expire after 24 hours.
 - Verify production environment variables and DEBUG=False.
 
 Status: Deferred until Phase 12 — AWS Deployment.
+
+## AI Assistance Disclosure
+
+All automated tests in `backend/user_app/tests.py` were
+written using AI assistance.
+
+AI was also used for code explanations, debugging,
+security reviews, and development guidance.
+
+The automated tests were executed by the developer
+to verify the authentication and authorization system.
+
+Test results: 147/147 passed.
