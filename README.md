@@ -4,15 +4,13 @@
 
 A full-stack maintenance management application designed to replace traditional paper maintenance logs and spreadsheets with a centralized digital platform.
 
-The application helps mechanics track kart conditions, document repairs, manage parts inventory, assign maintenance tasks, and schedule preventive maintenance.
-
+The application helps mechanics track kart conditions, document repairs, assign maintenance tasks, and schedule preventive maintenance.
 ## Planned Features
 
 - User authentication and role-based permissions
 - Kart directory and status tracking
 - Digital maintenance logs
 - Maintenance history
-- Parts inventory management
 - Mechanic task assignments
 - Maintenance scheduling
 - Before-and-after repair photos

@@ -35,11 +35,9 @@ API Views
 Project Rules
 
   Mechanics can edit their own maintenance logs.
-  Head mechanics can approve repairs and manage inventory.
+  Head mechanics can approve repairs, manage karts, and assign maintenance tasks.
   Managers can approve employee accounts and assign roles.
   Only head mechanics can approve kart return to service.
-  Parts inventory cannot have negative quantities.
-  Record parts usage and inventory changes together in a database transaction.
   Preserve maintenance history.
 
 Testing

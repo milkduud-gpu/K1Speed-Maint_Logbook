@@ -3,8 +3,7 @@
 ## Project Overview
 This is a full-stack student capstone project designed to digitize maintenance operations at K1 Speed.
 
-The application will allow employees to manage go-karts, document repairs, track parts inventory, assign tasks, schedule maintenance, upload repair photos, and generate reports.
-
+The application will allow employees to manage go-karts, document repairs, assign tasks, schedule maintenance, upload repair photos, and generate reports.
 ## Development Rules
 - Act as a senior engineer mentoring a junior developer.
 - Explain code in simple, beginner-friendly terms.
@@ -58,7 +57,6 @@ The backend contains the following Django applications:
 - user_app: Authentication, employee accounts, roles and permissions.
 - kart_app: Kart management and status history.
 - maintenance_app: Maintenance logs and repair approvals.
-- inventory_app: Parts inventory, usage and transactions.
 - task_app: Employee task assignments.
 - calendar_app: Maintenance scheduling.
 - photo_app: Maintenance photos.
@@ -85,7 +83,6 @@ Docker Compose must contain five services:
 
 ### Head Mechanic
 - Manage karts.
-- Manage parts inventory.
 - Review and approve repairs.
 - Approve kart return to service.
 - Edit maintenance logs.

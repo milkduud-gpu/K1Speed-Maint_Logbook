@@ -42,7 +42,6 @@ INSTALLED_APPS = [
     'user_app',
     'kart_app',
     'maintenance_app',
-    'inventory_app',
     'task_app',
     'calendar_app',
     'photo_app',

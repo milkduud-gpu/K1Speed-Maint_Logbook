@@ -21,16 +21,11 @@ Django Review
 Employee Permissions
   Mechanics can only edit their own maintenance logs.
   Mechanics can update their assigned tasks.
-  Head mechanics can approve repairs and manage inventory.
+  Head mechanics can approve repairs, manage karts, and assign maintenance tasks.
   Only head mechanics can approve kart return to service.
   Only managers can approve accounts and assign employee roles.
   Pending employees cannot access protected resources.
 
-Inventory Review
-  Make sure inventory quantities cannot become negative.
-  Check that parts usage updates inventory correctly.
-  Make sure inventory changes are recorded.
-  Check that maintenance history is preserved.
 
 Security Review
 
