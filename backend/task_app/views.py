@@ -4,6 +4,7 @@ from rest_framework import status as s
 from django.shortcuts import get_object_or_404
 from django.db import transaction
 from django.utils import timezone
+from django.db.models.deletion import ProtectedError
 
 from .models import Task
 from .serializers import (
@@ -111,6 +112,17 @@ class AnTask(APIView):
         )
 
         serializer.is_valid(raise_exception=True)
+
+        if task.maintenance_logs.exists():
+
+            new_kart = serializer.validated_data.get("kart", task.kart)
+
+            if new_kart != task.kart:
+                return Response(
+                    {"detail": "Cannot change the kart of a task linked to maintenance logs."},
+                    status=s.HTTP_400_BAD_REQUEST
+                )
+
         serializer.save()
 
         return Response(
@@ -120,22 +132,25 @@ class AnTask(APIView):
 
     @transaction.atomic
     def delete(self, request, task_id):
-
         task = get_object_or_404(
             Task.objects.select_for_update(),
             id=task_id
         )
 
-        if (
-            task.status != "todo"
-            or task.started_at is not None
-        ):
+        if task.status != "todo" or task.started_at is not None:
             return Response(
                 {"detail": "Only tasks that have not been started can be deleted."},
                 status=s.HTTP_400_BAD_REQUEST
             )
 
-        task.delete()
+        try:
+            task.delete()
+
+        except ProtectedError:
+            return Response(
+                {"detail": "This task is referenced by other records and cannot be deleted."},
+                status=s.HTTP_400_BAD_REQUEST
+            )
 
         return Response(
             status=s.HTTP_204_NO_CONTENT
