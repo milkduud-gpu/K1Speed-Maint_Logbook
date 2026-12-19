@@ -1,0 +1,53 @@
+# Frontend Plan (Phase 9)
+
+Rules: one phase at a time, wait for approval between phases, no invented endpoints or fields, no backend changes without discussion,
+ask before installing dependencies, committing or pushing. Anything not manually tested stays marked "unverified".
+
+## Current state
+Vite + React 19 + Tailwind 4 + Axios + React Router 7 installed. Only placeholder Login and Dashboard pages exist.
+Axios client at `src/api/axios.js` (baseURL `/api/v1/`, no auth yet). Vite proxies `/api` to the backend.
+
+## Backend API (base `/api/v1/`, JWT Bearer, plain JSON lists, no pagination)
+- auth/: register (public), login, token/refresh, logout, account (GET/PATCH), account/password (POST).
+- auth/employees/ (manager): list (?status=), employees/{id}/approval, /role, /deactivate (PATCH).
+- karts/: list, create (head mechanic); karts/{id}/ GET, PATCH (head mechanic); /status (mechanic, head mechanic; only head mechanic returns to service); /archive (head mechanic); /history.
+- maintenance/: logs list, create (mechanic, head mechanic); {id}/ GET, PATCH, DELETE (head mechanic); /progress; /review (head mechanic).
+- maintenance/{id}/photos/: list, upload; {photo_id}/ GET, PATCH, DELETE (head mechanic); /access.
+- tasks/: list (mechanics see own), create (head mechanic); {id}/ GET, PATCH, DELETE (head mechanic); /progress; /review (head mechanic).
+- calendar/: list, create (head mechanic); {id}/ GET, PATCH; /cancel; /retry (head mechanic).
+- dashboard/: GET stats for all approved employees.
+- reports/{fleet|maintenance|tasks}/ and /export/ (CSV): head mechanic or manager.
+Exact request and response fields are confirmed from serializers at the start of each phase.
+
+## Wireframe vs backend conflicts
+- Inventory screen: out of scope.
+- Dashboard cards must map to real dashboard fields only.
+- Kart table "Last Maintenance": not a Kart field. Skip or derive later with approval.
+- Kart statuses: backend has 5, wireframe shows simplified labels. Use the backend's.
+- Maintenance log columns: use title, category, priority, status.
+- Employees "Add Employee": no such endpoint. Use approve/reject, role and deactivate.
+- Missing from wireframe: account settings, password change, photos, approval queue. Add them in the same style.
+- Calendar month grid: events are a flat list, so group by date in the browser.
+- Reports chart: endpoints return rows only. Tables and CSV download first.
+- Access token lasts 15 minutes: add refresh-on-401. Logout sends the refresh token.
+- Pending, rejected and deactivated accounts get 401 at login (inactive users): the login page shows one combined message.
+
+## Phases
+1. Foundation: remove template leftovers, Tailwind theme colors, folder structure, Axios client.
+2. Authentication: AuthContext, login, register and pending message, protected routes, token refresh, logout.
+3. App shell: sidebar, top header, role-aware links, 403 and 404 pages.
+4. Dashboard: stat cards, recent activity, upcoming events.
+5. Karts: list, detail, status update, history, create, edit, archive.
+6. Maintenance logs: list, create, edit, progress, review and approval.
+7. Photos: upload, gallery, view via the access endpoint.
+8. Tasks: list, assign, progress, review.
+9. Calendar: events, create, cancel, retry Google sync.
+10. Reports: filters, tables, CSV export.
+11. Employees and account: approval queue, roles, deactivate, account settings, password change.
+12. Polish and verification: loading and error states, manual test checklist, README and AI disclosure.
+
+## Status
+- [x] Phase 1 Foundation: done and approved. Production build and lint pass. Not yet checked in a browser.
+- [x] Phase 2 Authentication: done. Manually tested in a browser: protected-route redirect, register (pending message), pending login message, login after approval, session kept on reload, silent token refresh on an invalid access token, logout (tokens cleared, refresh token blacklisted). Not tested: manager approval through the UI (Phase 11), network-failure paths.
+- [x] Phase 3 App shell: done. Manually tested in a browser as mechanic, head mechanic and manager: role-filtered sidebar links, header title/name/role, logout from the header, 403 page for guarded routes (/reports, /employees), 404 page inside the shell. Section pages other than the Dashboard are "Coming in a later phase" placeholders. Known: /karts/5 shows the 404 page until Phase 5 adds the detail route.
+- [ ] Phase 4 Dashboard: not started.

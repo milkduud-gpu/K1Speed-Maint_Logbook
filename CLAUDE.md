@@ -77,7 +77,6 @@ Docker Compose must contain five services:
 - Create maintenance logs.
 - Edit their own maintenance logs.
 - Update kart conditions without approving return to service.
-- Record parts usage.
 - Upload maintenance photos.
 - Update their assigned tasks.
 
@@ -123,7 +122,16 @@ New employee registrations must remain pending until approved by a manager. Empl
 - Prevent unauthorized account privilege escalation.
 
 ## UI Design
-Use a responsive, mobile-first interface.
+Desktop-first web application. Do not build mobile-specific layouts or native mobile apps.
+
+The approved wireframe (docs/design/wireframes/approved-wireframe.png.png) is the source of truth for visual appearance.
+The implemented backend is the source of truth for functionality.
+Full visual rules live in docs/design/DESIGN.md. The phased roadmap lives in docs/FRONTEND_PLAN.md.
+
+Layout: dark persistent left sidebar, dark top header, white and light gray content areas, red primary buttons,
+compact stat cards, clean data tables, colored status badges, simple forms.
+
+Parts inventory was removed from the project. Do not build inventory screens or features.
 
 Approved colors:
 - Primary red: #B91C1C
@@ -152,14 +160,18 @@ Approved colors:
 - .env.example file.
 - GitHub repository accessible to the instructor.
 
+## Frontend Rules
+- Work one frontend phase at a time (see docs/FRONTEND_PLAN.md) and wait for approval before the next phase.
+- Do not invent API endpoints or response fields. Check the backend code first.
+- Do not modify the backend unless discussed and approved.
+- Hiding buttons by role is only a convenience. The backend enforces all permissions.
+- Ask before installing dependencies, committing, or pushing.
+- Do not mark untested functionality as verified. Automated backend testing is deferred until after the frontend.
+- Document AI-generated code and tests in the README AI disclosure.
+
 ## Current Development Status
-- Project repository initialized.
-- GitHub remote configured.
-- Environment files created.
-- Python virtual environment created.
-- Backend dependencies installed.
-- Django project created.
-- Nine Django applications created and registered.
-- Django system checks passed.
-- Custom user model is the next backend task.
-- Database migrations must not be executed until the custom user model and database configuration are ready.
+- Backend (all nine Django apps) is implemented: auth, karts, maintenance logs, tasks, calendar, photos, dashboard, reports.
+- Backend authentication tests passed (147/147 in user_app). Comprehensive backend testing of other apps is deferred until after the frontend.
+- Phase 9 (React frontend) is in progress. The frontend is still a stub (login and dashboard placeholders).
+- Current step: documentation and design setup (CLAUDE.md, skills, DESIGN.md, FRONTEND_PLAN.md).
+- AWS deployment and production security hardening are deferred to Phase 12.

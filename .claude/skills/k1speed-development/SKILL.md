@@ -44,8 +44,18 @@ Testing
 
   Test successful and invalid requests.
   Test employee permissions.
-  Test Parts and Tasks CRUD operations.
+  Test Karts, Maintenance Logs, Tasks and Calendar CRUD operations.
   Explain test failures before attempting to fix them.
+
+Frontend (React)
+
+  Follow docs/design/DESIGN.md and the approved wireframe. Desktop-first, no mobile layouts.
+  Parts inventory was removed. Never build inventory screens.
+  Do not invent endpoints or response fields. Read the backend code first.
+  Use the shared Axios client in src/api. Keep components small and simple.
+  Role-based hiding in the UI is a convenience only. The backend enforces permissions.
+  Work one phase at a time from docs/FRONTEND_PLAN.md and ask before moving on.
+  Ask before installing dependencies, committing, or pushing.
 
 Security
 
