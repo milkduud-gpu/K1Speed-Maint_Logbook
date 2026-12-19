@@ -113,13 +113,26 @@ class AnTask(APIView):
 
         serializer.is_valid(raise_exception=True)
 
-        if task.maintenance_logs.exists():
+        if (
+            task.maintenance_logs.exists()
+            or task.maintenance_events.exists()
+        ):
 
-            new_kart = serializer.validated_data.get("kart", task.kart)
+            new_kart = serializer.validated_data.get(
+                "kart",
+                task.kart
+            )
 
             if new_kart != task.kart:
+
                 return Response(
-                    {"detail": "Cannot change the kart of a task linked to maintenance logs."},
+                    {
+                        "detail": (
+                            "Cannot change the kart of a task "
+                            "with associated maintenance logs "
+                            "or calendar events."
+                        )
+                    },
                     status=s.HTTP_400_BAD_REQUEST
                 )
 
