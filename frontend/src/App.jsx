@@ -6,6 +6,10 @@ import NotFound from "./pages/NotFound";
 import AppLayout from "./components/AppLayout";
 import ComingSoon from "./pages/ComingSoon";
 import Dashboard from "./pages/Dashboard";
+import Karts from "./pages/Karts";
+import KartDetail from "./pages/KartDetail";
+import KartNew from "./pages/KartNew";
+import KartEdit from "./pages/KartEdit";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 
@@ -20,7 +24,10 @@ function App() {
                         <Route element={<AppLayout />}>
                             <Route element={<RoleRoute />}>
                                 <Route path="/" element={<Dashboard />} />
-                                <Route path="/karts" element={<ComingSoon />} />
+                                <Route path="/karts" element={<Karts />} />
+                                <Route path="/karts/new" element={<KartNew />} />
+                                <Route path="/karts/:id" element={<KartDetail />} />
+                                <Route path="/karts/:id/edit" element={<KartEdit />} />
                                 <Route path="/maintenance" element={<ComingSoon />} />
                                 <Route path="/tasks" element={<ComingSoon />} />
                                 <Route path="/calendar" element={<ComingSoon />} />

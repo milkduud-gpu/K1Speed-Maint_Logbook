@@ -97,7 +97,13 @@ export function parseApiError(error) {
     let message = data.detail || "";
     for (const [key, value] of Object.entries(data)) {
         if (key === "detail") continue;
-        fields[key] = Array.isArray(value) ? value.join(" ") : String(value);
+        const text = Array.isArray(value) ? value.join(" ") : String(value);
+        if (key === "non_field_errors") {
+            // Errors about the whole form (not one field), such as "must make a unique set".
+            message = message ? `${message} ${text}` : text;
+        } else {
+            fields[key] = text;
+        }
     }
     if (!message && Object.keys(fields).length === 0) {
         message = "Something went wrong. Please try again.";
