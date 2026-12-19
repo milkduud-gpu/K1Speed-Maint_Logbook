@@ -38,6 +38,11 @@ class TaskSerializer(serializers.ModelSerializer):
         allow_null=True
     )
 
+    # Full names ("First Last") so screens can show names instead of email addresses.
+    assigned_to_name = serializers.SerializerMethodField()
+    assigned_by_name = serializers.SerializerMethodField()
+    reviewed_by_name = serializers.SerializerMethodField()
+
     kart_name = serializers.StringRelatedField(
         source="kart",
         read_only=True
@@ -71,8 +76,10 @@ class TaskSerializer(serializers.ModelSerializer):
             "kart_name",
             "assigned_to",
             "assigned_to_email",
+            "assigned_to_name",
             "assigned_by",
             "assigned_by_email",
+            "assigned_by_name",
             "priority",
             "priority_display",
             "status",
@@ -83,6 +90,7 @@ class TaskSerializer(serializers.ModelSerializer):
             "cancellation_reason",
             "reviewed_by",
             "reviewed_by_email",
+            "reviewed_by_name",
             "started_at",
             "completed_at",
             "created_at",
@@ -102,6 +110,19 @@ class TaskSerializer(serializers.ModelSerializer):
             "created_at",
             "updated_at",
         ]
+
+    def get_assigned_to_name(self, task):
+        return task.assigned_to.get_full_name()
+
+    def get_assigned_by_name(self, task):
+        return task.assigned_by.get_full_name()
+
+    def get_reviewed_by_name(self, task):
+        if task.reviewed_by is None:
+            return None
+        return task.reviewed_by.get_full_name()
+
+
 class TaskProgressSerializer(serializers.Serializer):
 
     status = serializers.ChoiceField(

@@ -84,15 +84,20 @@ function TaskDetail() {
                                 )}
                             </Info>
                             <Info label="Category">{task.category_display}</Info>
-                            <Info label="Assigned to">{task.assigned_to_email}</Info>
-                            <Info label="Assigned by">{task.assigned_by_email}</Info>
+                            <Info label="Assigned to">
+                                <span title={task.assigned_to_email}>{task.assigned_to_name}</span>
+                            </Info>
+                            <Info label="Assigned by">
+                                <span title={task.assigned_by_email}>{task.assigned_by_name}</span>
+                            </Info>
                             <Info label="Due date">{task.due_date ? formatDate(task.due_date) : "—"}</Info>
                             <Info label="Created">{formatDateTime(task.created_at)}</Info>
                             <Info label="Last updated">{formatDateTime(task.updated_at)}</Info>
                             {task.started_at && <Info label="Started">{formatDateTime(task.started_at)}</Info>}
                             {task.completed_at && (
                                 <Info label="Completed">
-                                    {formatDateTime(task.completed_at)} by {task.reviewed_by_email}
+                                    {formatDateTime(task.completed_at)} by{" "}
+                                    <span title={task.reviewed_by_email}>{task.reviewed_by_name}</span>
                                 </Info>
                             )}
                         </dl>

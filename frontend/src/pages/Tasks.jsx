@@ -113,7 +113,9 @@ function Tasks() {
                                                 </Link>
                                             </td>
                                             <td className="px-4 py-3 whitespace-nowrap">{task.kart_name || "—"}</td>
-                                            <td className="px-4 py-3 break-all">{task.assigned_to_email}</td>
+                                            <td className="px-4 py-3" title={task.assigned_to_email}>
+                                                {task.assigned_to_name}
+                                            </td>
                                             <td className="px-4 py-3">
                                                 <StatusBadge type="priority" value={task.priority} />
                                             </td>
