@@ -11,6 +11,11 @@ class MaintenancePhotoSerializer(serializers.ModelSerializer):
         read_only=True
     )
 
+    uploaded_by_name = serializers.CharField(
+        source="uploaded_by.get_full_name",
+        read_only=True
+    )
+
     photo_type_display = serializers.CharField(
         source="get_photo_type_display",
         read_only=True
@@ -24,6 +29,7 @@ class MaintenancePhotoSerializer(serializers.ModelSerializer):
             "maintenance_log",
             "uploaded_by",
             "uploaded_by_email",
+            "uploaded_by_name",
             "photo_type",
             "photo_type_display",
             "description",

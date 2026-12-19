@@ -31,7 +31,8 @@ function RecentActivity({ items }) {
                                 ) : (
                                     <StatusBadge type="log" value={item.status} />
                                 )}
-                                <span>· {item.employee}</span>
+                                {/* The server caches the dashboard for 60 seconds, so fall back to the email. */}
+                                <span title={item.employee}>· {item.employee_name || item.employee}</span>
                             </div>
                         </li>
                     ))}

@@ -80,9 +80,13 @@ function MaintenanceLogDetail() {
                                 </Link>
                             </Info>
                             <Info label="Category">{log.category_display}</Info>
-                            <Info label="Created by">{log.created_by_email}</Info>
+                            <Info label="Created by">
+                                <span title={log.created_by_email}>{log.created_by_name}</span>
+                            </Info>
                             <Info label="Created">{formatDateTime(log.created_at)}</Info>
-                            <Info label="Last updated by">{log.updated_by_email}</Info>
+                            <Info label="Last updated by">
+                                <span title={log.updated_by_email}>{log.updated_by_name}</span>
+                            </Info>
                             <Info label="Last updated">{formatDateTime(log.updated_at)}</Info>
                             {log.started_at && <Info label="Work started">{formatDateTime(log.started_at)}</Info>}
                             {log.completed_at && (
@@ -90,7 +94,8 @@ function MaintenanceLogDetail() {
                             )}
                             {log.approved_at && (
                                 <Info label="Approved">
-                                    {formatDateTime(log.approved_at)} by {log.approved_by_email}
+                                    {formatDateTime(log.approved_at)} by{" "}
+                                    <span title={log.approved_by_email}>{log.approved_by_name}</span>
                                 </Info>
                             )}
                         </dl>

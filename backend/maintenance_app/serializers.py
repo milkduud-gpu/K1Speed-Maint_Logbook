@@ -42,6 +42,22 @@ class MaintenanceLogSerializer(serializers.ModelSerializer):
         allow_null=True
     )
 
+    created_by_name = serializers.CharField(
+        source="created_by.get_full_name",
+        read_only=True
+    )
+
+    updated_by_name = serializers.CharField(
+        source="updated_by.get_full_name",
+        read_only=True
+    )
+
+    approved_by_name = serializers.CharField(
+        source="approved_by.get_full_name",
+        read_only=True,
+        allow_null=True
+    )
+
     category_display = serializers.CharField(
         source="get_category_display",
         read_only=True
@@ -79,10 +95,13 @@ class MaintenanceLogSerializer(serializers.ModelSerializer):
             "cancellation_reason",
             "created_by",
             "created_by_email",
+            "created_by_name",
             "updated_by",
             "updated_by_email",
+            "updated_by_name",
             "approved_by",
             "approved_by_email",
+            "approved_by_name",
             "started_at",
             "completed_at",
             "approved_at",

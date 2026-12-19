@@ -24,7 +24,9 @@ function UpcomingEvents({ events }) {
                             <div className="mt-1 flex items-center gap-2 text-dark-soft">
                                 <span>Google Calendar:</span>
                                 <StatusBadge type="sync" value={event.sync_status} />
-                                {event.assigned_to && <span>· {event.assigned_to}</span>}
+                                {event.assigned_to && (
+                                    <span title={event.assigned_to}>· {event.assigned_to_name || event.assigned_to}</span>
+                                )}
                             </div>
                         </li>
                     ))}

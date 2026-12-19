@@ -62,7 +62,9 @@ function KartDetail() {
                         <dl className="grid grid-cols-4 gap-4">
                             <Info label="Kart number">{kart.kart_number}</Info>
                             <Info label="Type">{kart.kart_type_display}</Info>
-                            <Info label="Created by">{kart.created_by_email}</Info>
+                            <Info label="Created by">
+                                <span title={kart.created_by_email}>{kart.created_by_name}</span>
+                            </Info>
                             <Info label="Created">{new Date(kart.created_at).toLocaleDateString()}</Info>
                         </dl>
                         <div className="mt-4">
@@ -101,7 +103,9 @@ function KartDetail() {
                                                     <StatusBadge type="kart" value={change.new_status} />
                                                 </div>
                                             </td>
-                                            <td className="px-4 py-3">{change.changed_by_email}</td>
+                                            <td className="px-4 py-3" title={change.changed_by_email}>
+                                                {change.changed_by_name}
+                                            </td>
                                             <td className="px-4 py-3 text-dark-soft">{change.reason}</td>
                                         </tr>
                                     ))}

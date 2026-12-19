@@ -126,7 +126,9 @@ function PhotoItem({ photo, log, onChanged }) {
                 </>
             )}
 
-            <p className="mt-1 text-xs text-dark-soft break-all">{photo.uploaded_by_email}</p>
+            <p className="mt-1 text-xs text-dark-soft" title={photo.uploaded_by_email}>
+                {photo.uploaded_by_name}
+            </p>
 
             {canDelete && (
                 <div className="mt-2">
