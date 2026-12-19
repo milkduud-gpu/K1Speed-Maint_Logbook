@@ -10,6 +10,10 @@ import Karts from "./pages/Karts";
 import KartDetail from "./pages/KartDetail";
 import KartNew from "./pages/KartNew";
 import KartEdit from "./pages/KartEdit";
+import MaintenanceLogs from "./pages/MaintenanceLogs";
+import MaintenanceLogDetail from "./pages/MaintenanceLogDetail";
+import MaintenanceLogNew from "./pages/MaintenanceLogNew";
+import MaintenanceLogEdit from "./pages/MaintenanceLogEdit";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 
@@ -28,7 +32,10 @@ function App() {
                                 <Route path="/karts/new" element={<KartNew />} />
                                 <Route path="/karts/:id" element={<KartDetail />} />
                                 <Route path="/karts/:id/edit" element={<KartEdit />} />
-                                <Route path="/maintenance" element={<ComingSoon />} />
+                                <Route path="/maintenance" element={<MaintenanceLogs />} />
+                                <Route path="/maintenance/new" element={<MaintenanceLogNew />} />
+                                <Route path="/maintenance/:id" element={<MaintenanceLogDetail />} />
+                                <Route path="/maintenance/:id/edit" element={<MaintenanceLogEdit />} />
                                 <Route path="/tasks" element={<ComingSoon />} />
                                 <Route path="/calendar" element={<ComingSoon />} />
                                 <Route path="/reports" element={<ComingSoon />} />
