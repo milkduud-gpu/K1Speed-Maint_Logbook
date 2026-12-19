@@ -14,6 +14,10 @@ import MaintenanceLogs from "./pages/MaintenanceLogs";
 import MaintenanceLogDetail from "./pages/MaintenanceLogDetail";
 import MaintenanceLogNew from "./pages/MaintenanceLogNew";
 import MaintenanceLogEdit from "./pages/MaintenanceLogEdit";
+import Tasks from "./pages/Tasks";
+import TaskDetail from "./pages/TaskDetail";
+import TaskNew from "./pages/TaskNew";
+import TaskEdit from "./pages/TaskEdit";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 
@@ -36,7 +40,10 @@ function App() {
                                 <Route path="/maintenance/new" element={<MaintenanceLogNew />} />
                                 <Route path="/maintenance/:id" element={<MaintenanceLogDetail />} />
                                 <Route path="/maintenance/:id/edit" element={<MaintenanceLogEdit />} />
-                                <Route path="/tasks" element={<ComingSoon />} />
+                                <Route path="/tasks" element={<Tasks />} />
+                                <Route path="/tasks/new" element={<TaskNew />} />
+                                <Route path="/tasks/:id" element={<TaskDetail />} />
+                                <Route path="/tasks/:id/edit" element={<TaskEdit />} />
                                 <Route path="/calendar" element={<ComingSoon />} />
                                 <Route path="/reports" element={<ComingSoon />} />
                                 <Route path="/employees" element={<ComingSoon />} />
