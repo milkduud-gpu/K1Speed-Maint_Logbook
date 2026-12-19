@@ -6,6 +6,7 @@ import StatusBadge from "../components/StatusBadge";
 import MaintenanceProgress from "../components/MaintenanceProgress";
 import MaintenanceReview from "../components/MaintenanceReview";
 import MaintenanceDelete from "../components/MaintenanceDelete";
+import PhotosCard from "../components/PhotosCard";
 
 // One row of the info card: small gray label above the value.
 function Info({ label, children }) {
@@ -106,6 +107,8 @@ function MaintenanceLogDetail() {
                     <Notes title="Repair notes" text={log.repair_notes} />
                     <Notes title="Inspection notes" text={log.inspection_notes} />
                     <Notes title="Cancellation reason" text={log.cancellation_reason} />
+
+                    <PhotosCard log={log} />
                 </>
             )}
         </div>

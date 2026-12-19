@@ -93,6 +93,10 @@ export function parseApiError(error) {
     if (!data || typeof data !== "object") {
         return { fields: {}, message: "Could not reach the server. Please try again." };
     }
+    // A plain validation error can arrive as a list of messages, e.g. ["Photos cannot be modified."].
+    if (Array.isArray(data)) {
+        return { fields: {}, message: data.join(" ") || "Something went wrong. Please try again." };
+    }
     const fields = {};
     let message = data.detail || "";
     for (const [key, value] of Object.entries(data)) {
