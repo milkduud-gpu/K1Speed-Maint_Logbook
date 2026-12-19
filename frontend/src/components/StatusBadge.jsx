@@ -40,6 +40,12 @@ const STATUS_COLORS = {
         high: "amber",
         urgent: "red",
     },
+    // Calendar event status (reuses existing badge colors).
+    event: {
+        scheduled: "blue",
+        completed: "green",
+        cancelled: "darkGray",
+    },
     sync: {
         pending: "amber",
         synced: "green",

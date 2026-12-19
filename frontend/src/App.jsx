@@ -18,6 +18,10 @@ import Tasks from "./pages/Tasks";
 import TaskDetail from "./pages/TaskDetail";
 import TaskNew from "./pages/TaskNew";
 import TaskEdit from "./pages/TaskEdit";
+import Calendar from "./pages/Calendar";
+import CalendarEventDetail from "./pages/CalendarEventDetail";
+import CalendarEventNew from "./pages/CalendarEventNew";
+import CalendarEventEdit from "./pages/CalendarEventEdit";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 
@@ -44,7 +48,10 @@ function App() {
                                 <Route path="/tasks/new" element={<TaskNew />} />
                                 <Route path="/tasks/:id" element={<TaskDetail />} />
                                 <Route path="/tasks/:id/edit" element={<TaskEdit />} />
-                                <Route path="/calendar" element={<ComingSoon />} />
+                                <Route path="/calendar" element={<Calendar />} />
+                                <Route path="/calendar/new" element={<CalendarEventNew />} />
+                                <Route path="/calendar/:id" element={<CalendarEventDetail />} />
+                                <Route path="/calendar/:id/edit" element={<CalendarEventEdit />} />
                                 <Route path="/reports" element={<ComingSoon />} />
                                 <Route path="/employees" element={<ComingSoon />} />
                             </Route>
