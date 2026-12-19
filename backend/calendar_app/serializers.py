@@ -50,6 +50,17 @@ class MaintenanceEventSerializer(serializers.ModelSerializer):
         read_only=True
     )
 
+    assigned_to_name = serializers.CharField(
+        source="assigned_to.get_full_name",
+        read_only=True,
+        allow_null=True
+    )
+
+    created_by_name = serializers.CharField(
+        source="created_by.get_full_name",
+        read_only=True
+    )
+
     category_display = serializers.CharField(
         source="get_category_display",
         read_only=True
@@ -80,8 +91,10 @@ class MaintenanceEventSerializer(serializers.ModelSerializer):
             "task_title",
             "assigned_to",
             "assigned_to_email",
+            "assigned_to_name",
             "created_by",
             "created_by_email",
+            "created_by_name",
             "start_time",
             "end_time",
             "google_event_id",
