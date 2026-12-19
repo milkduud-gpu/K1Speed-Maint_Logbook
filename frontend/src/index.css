@@ -1,1 +1,15 @@
 @import "tailwindcss";
+
+/* Approved K1 Speed colors. Use as bg-primary, text-dark, border-secondary-dark, etc. */
+@theme {
+  --color-primary: #b91c1c;
+  --color-primary-hover: #dc2626;
+  --color-dark: #111827;
+  --color-dark-soft: #374151;
+  --color-surface: #f3f4f6;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-dark);
+}
