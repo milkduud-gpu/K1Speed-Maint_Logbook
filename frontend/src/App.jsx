@@ -4,7 +4,6 @@ import ProtectedRoute from "./routes/ProtectedRoute";
 import RoleRoute from "./routes/RoleRoute";
 import NotFound from "./pages/NotFound";
 import AppLayout from "./components/AppLayout";
-import ComingSoon from "./pages/ComingSoon";
 import Dashboard from "./pages/Dashboard";
 import Karts from "./pages/Karts";
 import KartDetail from "./pages/KartDetail";
@@ -23,6 +22,7 @@ import CalendarEventDetail from "./pages/CalendarEventDetail";
 import CalendarEventNew from "./pages/CalendarEventNew";
 import CalendarEventEdit from "./pages/CalendarEventEdit";
 import Reports from "./pages/Reports";
+import Employees from "./pages/Employees";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 
@@ -54,7 +54,7 @@ function App() {
                                 <Route path="/calendar/:id" element={<CalendarEventDetail />} />
                                 <Route path="/calendar/:id/edit" element={<CalendarEventEdit />} />
                                 <Route path="/reports" element={<Reports />} />
-                                <Route path="/employees" element={<ComingSoon />} />
+                                <Route path="/employees" element={<Employees />} />
                             </Route>
                             <Route path="*" element={<NotFound />} />
                         </Route>
