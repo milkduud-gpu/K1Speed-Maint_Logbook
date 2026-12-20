@@ -29,7 +29,8 @@ class RegisterSerializer(serializers.ModelSerializer):
     validators=[
         UniqueValidator(
             queryset=User.objects.all(),
-            lookup="iexact"
+            lookup="iexact",
+            message="A user with this email already exists."
         )
     ]
 )
@@ -123,7 +124,8 @@ class AccountSerializer(serializers.ModelSerializer):
         validators=[
             UniqueValidator(
                 queryset=User.objects.all(),
-                lookup="iexact"
+                lookup="iexact",
+            message="A user with this email already exists."
             )
         ]
     )
