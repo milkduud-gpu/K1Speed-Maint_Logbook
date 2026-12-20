@@ -20,7 +20,7 @@ Automated frontend tests are not written. This list records what was checked by 
 - [x] Sidebar links are filtered by role. The header shows name and role.
 - [x] Guarded pages show the 403 page for the wrong role. Unknown URLs show the 404 page inside the shell.
 - [x] Network failure (backend stopped): login shows "Could not reach the server. Please try again." (it takes several seconds, there is no request timeout). In-app navigation to Dashboard, Karts, Maintenance, Tasks and Calendar shows the error with "Try again", and Reports shows the error on "Generate report".
-- [ ] Reloading a page while the backend is unreachable: the app shows "Loading..." for about 5 seconds, then silently lands on the login page with no message (the tokens are kept, so a reload works once the backend is back). See "Found in the final pass".
+- [x] Reloading a page while the backend is unreachable: after about 8 seconds the app lands on the login page with a red "Could not reach the server. Please try again." message. The tokens are kept, so a reload restores the session once the backend is back (fixed after the final pass).
 - [-] The 15-minute access token expiring while a form is open. Decided not needed.
 
 ## 2. Dashboard
@@ -89,7 +89,7 @@ Automated frontend tests are not written. This list records what was checked by 
 - [x] Email change asks for the current password, logs you out and shows the notice on the login page. Old email gets 401, new email works.
 - [x] Password change logs you out and shows the notice. Old password gets 401, new password works. An access token from before the change returns 401.
 - [x] Password strength messages: too short, too common, all numbers, and same as the current password.
-- [x] Changing to an email that already exists is rejected (the message is "This field must be unique.").
+- [x] Changing to an email that already exists is rejected with "A user with this email already exists." (message improved after the final pass).
 - [x] The Account page loads as head mechanic and as manager (the forms were only used as a mechanic).
 
 ## 11. Phase 12 final pass (not run yet)
@@ -101,15 +101,15 @@ Automated frontend tests are not written. This list records what was checked by 
 - [x] No inventory screens or features exist (searched the frontend source).
 - [x] No API credentials appear in the frontend source (searched for keys, secrets and Google or Cloudinary settings). Network calls were not inspected.
 
-## Found in the final pass (nothing changed yet)
-1. Reloading a page while the backend is unreachable ends on the login page after about 5 seconds with no explanation. The tokens are kept.
-2. The Axios client has no request timeout. With the backend container stopped, requests wait for the proxy's DNS failure (several seconds) before the error shows.
-3. Changing to a duplicate email shows "This field must be unique." Registration gives the friendlier "A user with this email already exists." (a backend message).
-4. On the Account page, an error left in the password form stays on screen while you use the profile form.
-5. The dashboard numbers are cached for 60 seconds and are not cleared when a kart or log changes, so they can lag a change by up to a minute. This is how the backend is built.
-6. A mechanic opening a task assigned to someone else sees "Task not found." with a "Try again" button, which makes no sense for a 404.
-7. The dashboard has no page heading (the title is only in the header). The card reads "1 Karts in service".
-8. The Tasks CSV downloads as `tasks_report.csv` (named by the frontend), while the backend names it `task_report.csv`.
+## Found in the final pass
+1. FIXED. Reloading a page while the backend is unreachable ended on the login page with no explanation. It now shows an error message.
+2. FIXED. The Axios client had no request timeout. It now gives up after 30 seconds. The 30 second limit itself was not tested.
+3. FIXED. A duplicate email showed "This field must be unique." Registration and the account page now both say "A user with this email already exists." (backend change, the 147 `user_app` tests still pass when run with `--settings=config.test_settings`).
+4. FIXED. On the Account page, an error left in one form stayed on screen while you used the other form. Each form now hides its messages while the other one is in use.
+5. Open (by design). The dashboard numbers are cached for 60 seconds and are not cleared when a kart or log changes, so they can lag a change by up to a minute. This is how the backend is built.
+6. Open. A mechanic opening a task assigned to someone else sees "Task not found." with a "Try again" button, which makes no sense for a 404.
+7. Open. The dashboard has no page heading (the title is only in the header). The card reads "1 Karts in service".
+8. Open. The Tasks CSV downloads as `tasks_report.csv` (named by the frontend), while the backend names it `task_report.csv`.
 
 ## Still not tested (skipped as not needed: the 5000-row report, a real failed Google sync, the 15-minute token expiry)
 - Opening a CSV in Excel or LibreOffice.

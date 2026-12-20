@@ -18,6 +18,8 @@ export const tokenStorage = {
 
 const api = axios.create({
     baseURL: BASE_URL,
+    // Give up after 30 seconds so a dead server shows an error instead of loading forever.
+    timeout: 30000,
     headers: {
         "Content-Type": "application/json",
     },

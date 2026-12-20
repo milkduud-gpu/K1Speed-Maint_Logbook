@@ -43,8 +43,13 @@ function Login() {
         <AuthLayout title="Log in">
             <form onSubmit={handleSubmit}>
                 {notice && (
-                    <p role="status" className="bg-green-50 text-green-800 text-sm rounded p-3 mb-4">
-                        {notice}
+                    <p
+                        role={notice.error ? "alert" : "status"}
+                        className={`text-sm rounded p-3 mb-4 ${
+                            notice.error ? "bg-red-50 text-primary" : "bg-green-50 text-green-800"
+                        }`}
+                    >
+                        {notice.text}
                     </p>
                 )}
                 {error && (

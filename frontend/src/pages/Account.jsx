@@ -10,6 +10,8 @@ const buttonClass =
 // Role and account status are read only. Employees cannot change their own role (the backend blocks it).
 function Account() {
     const { user, logout, refreshUser } = useAuth();
+    // The form you last clicked into. The other form hides its old messages so they do not look current.
+    const [activeForm, setActiveForm] = useState("");
 
     // The backend signs you out of every device after an email or password change
     // (it blacklists all your refresh tokens), so we log out here. Clearing the user makes the
@@ -21,13 +23,23 @@ function Account() {
     return (
         <div className="space-y-6">
             <h1 className="text-2xl font-bold">Account</h1>
-            <ProfileForm user={user} refreshUser={refreshUser} onSignOut={signOutWithMessage} />
-            <PasswordForm onSignOut={signOutWithMessage} />
+            <ProfileForm
+                user={user}
+                refreshUser={refreshUser}
+                onSignOut={signOutWithMessage}
+                showMessages={activeForm !== "password"}
+                onActivate={() => setActiveForm("profile")}
+            />
+            <PasswordForm
+                onSignOut={signOutWithMessage}
+                showMessages={activeForm !== "profile"}
+                onActivate={() => setActiveForm("password")}
+            />
         </div>
     );
 }
 
-function ProfileForm({ user, refreshUser, onSignOut }) {
+function ProfileForm({ user, refreshUser, onSignOut, showMessages, onActivate }) {
     const [values, setValues] = useState({
         first_name: user.first_name,
         last_name: user.last_name,
@@ -80,14 +92,14 @@ function ProfileForm({ user, refreshUser, onSignOut }) {
     }
 
     return (
-        <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow p-6 max-w-lg">
+        <form onSubmit={handleSubmit} onFocus={onActivate} className="bg-white rounded-lg shadow p-6 max-w-lg">
             <h2 className="font-semibold mb-4">Profile</h2>
-            {error && (
+            {showMessages && error && (
                 <p role="alert" className="bg-red-50 text-primary text-sm rounded p-3 mb-4">
                     {error}
                 </p>
             )}
-            {success && (
+            {showMessages && success && (
                 <p role="status" className="bg-green-50 text-green-800 text-sm rounded p-3 mb-4">
                     {success}
                 </p>
@@ -98,7 +110,7 @@ function ProfileForm({ user, refreshUser, onSignOut }) {
                 required
                 value={values.first_name}
                 onChange={handleChange}
-                error={fieldErrors.first_name}
+                error={showMessages ? fieldErrors.first_name : undefined}
             />
             <FormField
                 label="Last name"
@@ -106,7 +118,7 @@ function ProfileForm({ user, refreshUser, onSignOut }) {
                 required
                 value={values.last_name}
                 onChange={handleChange}
-                error={fieldErrors.last_name}
+                error={showMessages ? fieldErrors.last_name : undefined}
             />
             <FormField
                 label="Email"
@@ -116,7 +128,7 @@ function ProfileForm({ user, refreshUser, onSignOut }) {
                 required
                 value={values.email}
                 onChange={handleChange}
-                error={fieldErrors.email}
+                error={showMessages ? fieldErrors.email : undefined}
             />
             {emailChanged && (
                 <>
@@ -131,7 +143,7 @@ function ProfileForm({ user, refreshUser, onSignOut }) {
                         required
                         value={values.email_password}
                         onChange={handleChange}
-                        error={fieldErrors.current_password}
+                        error={showMessages ? fieldErrors.current_password : undefined}
                     />
                 </>
             )}
@@ -145,7 +157,7 @@ function ProfileForm({ user, refreshUser, onSignOut }) {
     );
 }
 
-function PasswordForm({ onSignOut }) {
+function PasswordForm({ onSignOut, showMessages, onActivate }) {
     const [values, setValues] = useState({ current_password: "", new_password: "", confirm_password: "" });
     const [fieldErrors, setFieldErrors] = useState({});
     const [error, setError] = useState("");
@@ -173,10 +185,10 @@ function PasswordForm({ onSignOut }) {
     }
 
     return (
-        <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow p-6 max-w-lg">
+        <form onSubmit={handleSubmit} onFocus={onActivate} className="bg-white rounded-lg shadow p-6 max-w-lg">
             <h2 className="font-semibold mb-1">Change password</h2>
             <p className="text-sm text-dark-soft mb-4">You will be signed out everywhere after changing it.</p>
-            {error && (
+            {showMessages && error && (
                 <p role="alert" className="bg-red-50 text-primary text-sm rounded p-3 mb-4">
                     {error}
                 </p>
@@ -189,7 +201,7 @@ function PasswordForm({ onSignOut }) {
                 required
                 value={values.current_password}
                 onChange={handleChange}
-                error={fieldErrors.current_password}
+                error={showMessages ? fieldErrors.current_password : undefined}
             />
             <FormField
                 label="New password"
@@ -199,7 +211,7 @@ function PasswordForm({ onSignOut }) {
                 required
                 value={values.new_password}
                 onChange={handleChange}
-                error={fieldErrors.new_password}
+                error={showMessages ? fieldErrors.new_password : undefined}
             />
             <FormField
                 label="Confirm new password"
@@ -209,7 +221,7 @@ function PasswordForm({ onSignOut }) {
                 required
                 value={values.confirm_password}
                 onChange={handleChange}
-                error={fieldErrors.confirm_password}
+                error={showMessages ? fieldErrors.confirm_password : undefined}
             />
             <button type="submit" disabled={submitting} className={buttonClass}>
                 {submitting ? "Saving..." : "Change password"}

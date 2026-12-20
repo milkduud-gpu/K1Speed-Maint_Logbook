@@ -5,9 +5,9 @@ const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
     const [user, setUser] = useState(null);
-    // A message for the login page, such as "please log in again". It lives here (not in the URL)
-    // because logging out makes ProtectedRoute redirect to /login on its own.
-    const [notice, setNotice] = useState("");
+    // A message for the login page, as { text, error }, such as "please log in again".
+    // It lives here (not in the URL) because logging out makes ProtectedRoute redirect to /login on its own.
+    const [notice, setNotice] = useState(null);
     // True while we check whether a saved token is still valid on page load.
     const [loading, setLoading] = useState(() => Boolean(tokenStorage.getAccess()));
 
@@ -20,15 +20,31 @@ export function AuthProvider({ children }) {
     // Restore the session when the page loads.
     useEffect(() => {
         if (!tokenStorage.getAccess()) return;
-        loadUser()
-            .catch((error) => {
-                // Only drop the tokens if the server rejected them. A network
-                // error should not log the user out.
-                const status = error.response?.status;
-                if (status === 401 || status === 403) tokenStorage.clear();
+        // If the page is left before the request finishes, ignore the result.
+        let cancelled = false;
+        api.get("auth/account/")
+            .then((response) => {
+                if (!cancelled) setUser(response.data);
             })
-            .finally(() => setLoading(false));
-    }, [loadUser]);
+            .catch((error) => {
+                if (cancelled) return;
+                const status = error.response?.status;
+                if (status === 401 || status === 403) {
+                    // The server rejected the tokens, so drop them.
+                    tokenStorage.clear();
+                } else {
+                    // A network or server error should not log the user out for good: the tokens stay,
+                    // but the user lands on the login page, so tell them why.
+                    setNotice({ text: "Could not reach the server. Please try again.", error: true });
+                }
+            })
+            .finally(() => {
+                if (!cancelled) setLoading(false);
+            });
+        return () => {
+            cancelled = true;
+        };
+    }, []);
 
     // The Axios client fires this when a token refresh fails.
     useEffect(() => {
@@ -60,12 +76,12 @@ export function AuthProvider({ children }) {
             // Even if the server call fails, we still log out locally.
         }
         tokenStorage.clear();
-        setNotice(typeof message === "string" ? message : "");
+        setNotice(typeof message === "string" && message ? { text: message, error: false } : null);
         setUser(null);
     }
 
     return (
-        <AuthContext.Provider value={{ user, loading, login, register, logout, refreshUser: loadUser, notice, clearNotice: () => setNotice("") }}>
+        <AuthContext.Provider value={{ user, loading, login, register, logout, refreshUser: loadUser, notice, clearNotice: () => setNotice(null) }}>
             {children}
         </AuthContext.Provider>
     );
