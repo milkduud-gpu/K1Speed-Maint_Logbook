@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+!.env.production.example
 *.pem
 *.key
 
@@ -40,4 +41,5 @@ Thumbs.db
 # Logs
 *.log
 
-STATICFILES/
+STATICFILES/*:Zone.Identifier
+backend/STATICFILES/
