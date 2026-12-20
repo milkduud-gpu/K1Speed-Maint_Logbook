@@ -184,3 +184,11 @@ The automated tests were executed by the developer
 to verify the authentication and authorization system.
 
 Test results: 147/147 passed.
+
+Frontend code in `frontend/src` (pages, components, configuration and
+Axios setup), including the Phase 10 Reports page and CSV download,
+was written with AI assistance, following the approved wireframe and
+the implemented backend. Each frontend phase was checked manually in a
+browser by the developer and with browser automation (Playwright)
+against the running backend. Automated frontend tests have not been
+written yet.
