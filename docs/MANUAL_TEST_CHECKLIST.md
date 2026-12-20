@@ -4,6 +4,7 @@ Automated frontend tests are not written. This list records what was checked by 
 
 - `[x]` was checked in a browser against the real backend during its phase (details in `docs/FRONTEND_PLAN.md`).
 - `[ ]` has not been checked. Do not mark an item `[x]` until it has been run.
+- `[-]` was deliberately skipped by the developer as not needed.
 
 ## Before you start
 - Start the stack: `docker compose up -d` (frontend on http://localhost:5173, or http://localhost through nginx).
@@ -18,22 +19,23 @@ Automated frontend tests are not written. This list records what was checked by 
 - [x] An invalid access token is refreshed silently. Logout clears the tokens and blacklists the refresh token.
 - [x] Sidebar links are filtered by role. The header shows name and role.
 - [x] Guarded pages show the 403 page for the wrong role. Unknown URLs show the 404 page inside the shell.
-- [ ] Network failure while logging in or loading a page (stop the backend container and try).
-- [ ] The 15-minute access token expiring while a form is open.
+- [x] Network failure (backend stopped): login shows "Could not reach the server. Please try again." (it takes several seconds, there is no request timeout). In-app navigation to Dashboard, Karts, Maintenance, Tasks and Calendar shows the error with "Try again", and Reports shows the error on "Generate report".
+- [ ] Reloading a page while the backend is unreachable: the app shows "Loading..." for about 5 seconds, then silently lands on the login page with no message (the tokens are kept, so a reload works once the backend is back). See "Found in the final pass".
+- [-] The 15-minute access token expiring while a form is open. Decided not needed.
 
 ## 2. Dashboard
 - [x] Four stat cards, recent activity and upcoming events load. Mechanics see "My" labels.
 - [x] Loading, error and "Try again" states.
-- [ ] Filled lists and badge colors with real data (earlier checks used a mocked response only).
-- [ ] "Karts in service" card with a nonzero value.
-- [ ] "Awaiting approval" card with a nonzero value.
+- [ ] Badge colors with real data (lists were confirmed to load with real data in the final pass; the colors were not looked at).
+- [x] "Karts in service" card with a nonzero value (the dashboard numbers are cached for 60 seconds, so they can lag a change).
+- [x] "Awaiting approval" card with a nonzero value.
 
 ## 3. Karts
 - [x] List, detail with status history, create, edit and archive with confirm.
 - [x] Role-based controls and 403 pages (mechanic, head mechanic, manager).
 - [x] Duplicate kart number error. Archived karts are locked. Unknown id.
 - [x] Status options differ by role and state.
-- [ ] Head mechanic returns a kart to service (status "operational").
+- [x] Head mechanic returns a kart to service: Under Repair, then Pending Inspection, then Operational (each step asks for a reason).
 
 ## 4. Maintenance logs
 - [x] List with status filter, detail, create, edit (kart locked once work starts).
@@ -60,7 +62,7 @@ Automated frontend tests are not written. This list records what was checked by 
 - [x] Month grid, previous and next month, today, "Show cancelled" toggle, upcoming table.
 - [x] Create, edit and cancel (reason required). Events sync to the real Google Calendar and cancelling removes them.
 - [x] Form validation, role-based controls and 403 pages.
-- [ ] A real failed Google sync and the "Retry sync" button (only checked with mocked responses).
+- [-] A real failed Google sync and the "Retry sync" button. Decided not needed (only checked with mocked responses).
 - [ ] Events that span several days (they only show on their start day by design).
 
 ## 8. Reports
@@ -68,17 +70,17 @@ Automated frontend tests are not written. This list records what was checked by 
 - [x] Include-archived and status filters change the results.
 - [x] Fleet CSV downloads and matches the table. An end date before the start date shows the backend error for both the report and the CSV.
 - [x] A mechanic gets the 403 page. The backend returns 403 on the report and export endpoints.
-- [ ] Maintenance CSV and Tasks CSV downloads.
-- [ ] Remaining filters: kart type, kart number, category, priority and the date range with valid dates.
-- [ ] A report over 5000 rows shows the "apply additional filters" error.
+- [x] Maintenance CSV and Tasks CSV downloads (files open with the full header row).
+- [x] Remaining filters: kart type, kart number, category, priority and a valid date range, plus the empty result message.
+- [-] A report over 5000 rows shows the "apply additional filters" error. Decided not needed.
 - [ ] Opening a CSV in Excel or LibreOffice (cells starting with `=`, `+`, `-` or `@` should show a leading apostrophe).
 
 ## 9. Employees (manager)
 - [x] Tabs with counts. Approve with a role, reject (cancel and confirm), change role, deactivate (cancel and confirm).
 - [x] Deactivated and rejected accounts get 401 at login. Your own row shows "This is you".
 - [x] Head mechanic gets the 403 page. The backend returns 403 to head mechanic and mechanic.
-- [ ] A server error on an action (for example approving someone another manager already approved).
-- [ ] The backend blocks on changing your own role or deactivating yourself (the buttons are hidden, so test with a direct request).
+- [ ] A server error shown on an Employees row in the browser (the backend messages above were checked directly, but the row display was not triggered).
+- [x] The backend blocks on changing your own role or deactivating yourself (direct requests, both 400 with a clear message). Also checked: approving an already approved employee (400), an unknown employee (404), a role change on a deactivated employee (400), an invalid role (400).
 - [ ] A long employee list.
 
 ## 10. Account
@@ -86,14 +88,32 @@ Automated frontend tests are not written. This list records what was checked by 
 - [x] Wrong current password and mismatched confirmation show field errors.
 - [x] Email change asks for the current password, logs you out and shows the notice on the login page. Old email gets 401, new email works.
 - [x] Password change logs you out and shows the notice. Old password gets 401, new password works. An access token from before the change returns 401.
-- [ ] Password strength messages (too short, too common, all numbers).
-- [ ] Changing to an email that already exists.
-- [ ] The Account page as head mechanic and as manager.
+- [x] Password strength messages: too short, too common, all numbers, and same as the current password.
+- [x] Changing to an email that already exists is rejected (the message is "This field must be unique.").
+- [x] The Account page loads as head mechanic and as manager (the forms were only used as a mechanic).
 
 ## 11. Phase 12 final pass (not run yet)
-- [ ] Walk every page once as each role and confirm no console errors other than expected 4xx responses.
-- [ ] Every list page shows a sensible empty state, loading text and an error box with "Try again" (stop the backend to see the error box).
-- [ ] Desktop widths 1280 and 1920 pixels: no broken layouts or overflow.
+- [x] Walked 18 routes as each role: no console or page errors other than expected 4xx responses, and 403 pages match the role rules.
+- [x] Loading text and the error box with "Try again" on the Dashboard, Karts, Maintenance, Tasks and Calendar lists (backend stopped).
+- [ ] A sensible empty state on every list page (only Employees and Reports empty states were seen).
+- [x] Desktop widths 1280 and 1920 pixels: no horizontal overflow on any of the 18 routes for any role (layout was not looked at by eye).
 - [ ] Colors and badges match `docs/design/DESIGN.md`.
-- [ ] No inventory screens or features exist.
-- [ ] No API credentials appear in the frontend code or network calls.
+- [x] No inventory screens or features exist (searched the frontend source).
+- [x] No API credentials appear in the frontend source (searched for keys, secrets and Google or Cloudinary settings). Network calls were not inspected.
+
+## Found in the final pass (nothing changed yet)
+1. Reloading a page while the backend is unreachable ends on the login page after about 5 seconds with no explanation. The tokens are kept.
+2. The Axios client has no request timeout. With the backend container stopped, requests wait for the proxy's DNS failure (several seconds) before the error shows.
+3. Changing to a duplicate email shows "This field must be unique." Registration gives the friendlier "A user with this email already exists." (a backend message).
+4. On the Account page, an error left in the password form stays on screen while you use the profile form.
+5. The dashboard numbers are cached for 60 seconds and are not cleared when a kart or log changes, so they can lag a change by up to a minute. This is how the backend is built.
+6. A mechanic opening a task assigned to someone else sees "Task not found." with a "Try again" button, which makes no sense for a 404.
+7. The dashboard has no page heading (the title is only in the header). The card reads "1 Karts in service".
+8. The Tasks CSV downloads as `tasks_report.csv` (named by the frontend), while the backend names it `task_report.csv`.
+
+## Still not tested (skipped as not needed: the 5000-row report, a real failed Google sync, the 15-minute token expiry)
+- Opening a CSV in Excel or LibreOffice.
+- Photo links after they expire, photos on archived karts, and logs or tasks of archived karts.
+- Events that span several days.
+- A head mechanic approving their own log or task (the backend allows it) and a long employee list.
+- Colors and badges compared with `docs/design/DESIGN.md`.
