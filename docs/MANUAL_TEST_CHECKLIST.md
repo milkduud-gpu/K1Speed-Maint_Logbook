@@ -107,9 +107,9 @@ Automated frontend tests are not written. This list records what was checked by 
 3. FIXED. A duplicate email showed "This field must be unique." Registration and the account page now both say "A user with this email already exists." (backend change, the 147 `user_app` tests still pass when run with `--settings=config.test_settings`).
 4. FIXED. On the Account page, an error left in one form stayed on screen while you used the other form. Each form now hides its messages while the other one is in use.
 5. Open (by design). The dashboard numbers are cached for 60 seconds and are not cleared when a kart or log changes, so they can lag a change by up to a minute. This is how the backend is built.
-6. Open. A mechanic opening a task assigned to someone else sees "Task not found." with a "Try again" button, which makes no sense for a 404.
-7. Open. The dashboard has no page heading (the title is only in the header). The card reads "1 Karts in service".
-8. Open. The Tasks CSV downloads as `tasks_report.csv` (named by the frontend), while the backend names it `task_report.csv`.
+6. FIXED. A missing item (or a task that is not yours) showed "not found" with a "Try again" button. The 8 detail and edit pages for karts, logs, tasks and events now hide the button on a 404 and still show it for network errors.
+7. FIXED. The dashboard had no page heading. It now has a screen-reader-only one. (The "1 Karts in service" wording was only how the page text read: the number sits above the label on screen, so nothing was changed there.)
+8. FIXED. The Tasks CSV was named `tasks_report.csv` by the frontend. All three files now use the backend names (`fleet_report.csv`, `maintenance_report.csv`, `task_report.csv`).
 
 ## Still not tested (skipped as not needed: the 5000-row report, a real failed Google sync, the 15-minute token expiry)
 - Opening a CSV in Excel or LibreOffice.
