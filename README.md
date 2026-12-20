@@ -81,6 +81,14 @@ Requires Docker and Docker Compose.
 
 Frontend checks, from the `frontend` folder: `npm run lint` and `npm run build`.
 
+Backend tests (authentication, 147 tests), with the stack running. The test settings give the tests their own cache; without them every test fails on purpose:
+
+```
+docker compose exec backend python manage.py test user_app --settings=config.test_settings
+```
+
+The frontend has no automated tests. What was checked by hand, and what was not, is listed in `docs/MANUAL_TEST_CHECKLIST.md`.
+
 ## Security
 
 Sensitive credentials are stored in environment variables and are excluded from version control.
@@ -202,5 +210,8 @@ Employees and Account pages,
 was written with AI assistance, following the approved wireframe and
 the implemented backend. Each frontend phase was checked manually in a
 browser by the developer and with browser automation (Playwright)
-against the running backend. Automated frontend tests have not been
-written yet.
+against the running backend, including a final pass over every screen
+and role in Phase 12 (the results are in `docs/MANUAL_TEST_CHECKLIST.md`).
+Automated frontend tests have not been written yet. AI also helped fix the
+problems that final pass found, including one small backend change (the
+duplicate email message).
