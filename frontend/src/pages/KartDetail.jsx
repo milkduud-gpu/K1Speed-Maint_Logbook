@@ -18,7 +18,7 @@ function Info({ label, children }) {
 function KartDetail() {
     const { id } = useParams();
     const { user } = useAuth();
-    const { kart, history, loading, error, retry } = useKartDetail(id);
+    const { kart, history, loading, error, retry, notFound } = useKartDetail(id);
 
     return (
         <div className="space-y-4">
@@ -31,12 +31,14 @@ function KartDetail() {
             {error && (
                 <div role="alert" className="bg-red-50 text-primary text-sm rounded p-3 flex items-center gap-4">
                     <p>{error}</p>
-                    <button
-                        onClick={retry}
-                        className="bg-white border border-gray-300 text-dark rounded px-3 py-1 font-medium hover:bg-surface"
-                    >
-                        Try again
-                    </button>
+                    {!notFound && (
+                        <button
+                            onClick={retry}
+                            className="bg-white border border-gray-300 text-dark rounded px-3 py-1 font-medium hover:bg-surface"
+                        >
+                            Try again
+                        </button>
+                    )}
                 </div>
             )}
 

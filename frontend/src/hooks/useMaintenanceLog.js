@@ -8,11 +8,14 @@ function useMaintenanceLog(id) {
     const [log, setLog] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    // True when the backend answered 404 (missing, or not yours). Trying again cannot help then.
+    const [notFound, setNotFound] = useState(false);
     // Bumping this number makes the effect below run again.
     const [attempt, setAttempt] = useState(0);
 
     function retry() {
         setError("");
+        setNotFound(false);
         setLoading(true);
         setAttempt((n) => n + 1);
     }
@@ -27,6 +30,7 @@ function useMaintenanceLog(id) {
             })
             .catch((err) => {
                 if (cancelled) return;
+                setNotFound(err.response?.status === 404);
                 setError(
                     err.response?.status === 404
                         ? "Maintenance log not found."
@@ -42,7 +46,7 @@ function useMaintenanceLog(id) {
         };
     }, [id, attempt]);
 
-    return { log, loading, error, retry };
+    return { log, loading, error, retry, notFound };
 }
 
 export default useMaintenanceLog;

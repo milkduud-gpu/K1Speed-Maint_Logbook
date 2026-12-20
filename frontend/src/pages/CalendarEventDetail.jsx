@@ -20,7 +20,7 @@ const formatDateTime = (value) => new Date(value).toLocaleString();
 function CalendarEventDetail() {
     const { id } = useParams();
     const { user } = useAuth();
-    const { event, loading, error, retry } = useCalendarEvent(id);
+    const { event, loading, error, retry, notFound } = useCalendarEvent(id);
 
     return (
         <div className="space-y-4">
@@ -33,12 +33,14 @@ function CalendarEventDetail() {
             {error && (
                 <div role="alert" className="bg-red-50 text-primary text-sm rounded p-3 flex items-center gap-4">
                     <p>{error}</p>
-                    <button
-                        onClick={retry}
-                        className="bg-white border border-gray-300 text-dark rounded px-3 py-1 font-medium hover:bg-surface"
-                    >
-                        Try again
-                    </button>
+                    {!notFound && (
+                        <button
+                            onClick={retry}
+                            className="bg-white border border-gray-300 text-dark rounded px-3 py-1 font-medium hover:bg-surface"
+                        >
+                            Try again
+                        </button>
+                    )}
                 </div>
             )}
 

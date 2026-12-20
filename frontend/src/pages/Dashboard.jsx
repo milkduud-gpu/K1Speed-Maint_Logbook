@@ -30,6 +30,7 @@ function Dashboard() {
 
     return (
         <div className="space-y-6">
+            <h1 className="sr-only">Dashboard</h1>
             <div className="grid grid-cols-4 gap-4">
                 <StatCard label={`${mine}open tasks`} value={data.tasks.todo} />
                 <StatCard label={`${mine}tasks in progress`} value={data.tasks.in_progress} />

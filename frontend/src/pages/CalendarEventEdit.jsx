@@ -11,7 +11,7 @@ function CalendarEventEdit() {
     const { id } = useParams();
     const { user } = useAuth();
     const navigate = useNavigate();
-    const { event, loading, error, retry } = useCalendarEvent(id);
+    const { event, loading, error, retry, notFound } = useCalendarEvent(id);
 
     if (user.role !== "head_mechanic") {
         return <Forbidden />;
@@ -34,12 +34,14 @@ function CalendarEventEdit() {
             {error && (
                 <div role="alert" className="bg-red-50 text-primary text-sm rounded p-3 flex items-center gap-4">
                     <p>{error}</p>
-                    <button
-                        onClick={retry}
-                        className="bg-white border border-gray-300 text-dark rounded px-3 py-1 font-medium hover:bg-surface"
-                    >
-                        Try again
-                    </button>
+                    {!notFound && (
+                        <button
+                            onClick={retry}
+                            className="bg-white border border-gray-300 text-dark rounded px-3 py-1 font-medium hover:bg-surface"
+                        >
+                            Try again
+                        </button>
+                    )}
                 </div>
             )}
 

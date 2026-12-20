@@ -80,6 +80,7 @@ const kartName = (row) => (row.kart_number != null ? `${row.kart_type} ${row.kar
 
 export const REPORTS = {
     fleet: {
+        filename: "fleet_report.csv",
         label: "Fleet",
         filters: [
             ...kartFilters,
@@ -94,6 +95,7 @@ export const REPORTS = {
         ],
     },
     maintenance: {
+        filename: "maintenance_report.csv",
         label: "Maintenance",
         filters: [
             ...kartFilters,
@@ -114,6 +116,7 @@ export const REPORTS = {
         ],
     },
     tasks: {
+        filename: "task_report.csv",
         label: "Tasks",
         filters: [
             ...kartFilters,
