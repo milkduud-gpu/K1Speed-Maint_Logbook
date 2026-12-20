@@ -5,6 +5,9 @@ const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
     const [user, setUser] = useState(null);
+    // A message for the login page, such as "please log in again". It lives here (not in the URL)
+    // because logging out makes ProtectedRoute redirect to /login on its own.
+    const [notice, setNotice] = useState("");
     // True while we check whether a saved token is still valid on page load.
     const [loading, setLoading] = useState(() => Boolean(tokenStorage.getAccess()));
 
@@ -50,18 +53,19 @@ export function AuthProvider({ children }) {
         return response.data;
     }
 
-    async function logout() {
+    async function logout(message = "") {
         try {
             await api.post("auth/logout/", { refresh: tokenStorage.getRefresh() });
         } catch {
             // Even if the server call fails, we still log out locally.
         }
         tokenStorage.clear();
+        setNotice(typeof message === "string" ? message : "");
         setUser(null);
     }
 
     return (
-        <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+        <AuthContext.Provider value={{ user, loading, login, register, logout, refreshUser: loadUser, notice, clearNotice: () => setNotice("") }}>
             {children}
         </AuthContext.Provider>
     );

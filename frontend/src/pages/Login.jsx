@@ -6,7 +6,7 @@ import AuthLayout from "../components/AuthLayout";
 import FormField from "../components/FormField";
 
 function Login() {
-    const { user, login } = useAuth();
+    const { user, login, notice, clearNotice } = useAuth();
     const navigate = useNavigate();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -20,6 +20,7 @@ function Login() {
     async function handleSubmit(event) {
         event.preventDefault();
         setError("");
+        clearNotice();
         setSubmitting(true);
         try {
             await login(email, password);
@@ -41,6 +42,11 @@ function Login() {
     return (
         <AuthLayout title="Log in">
             <form onSubmit={handleSubmit}>
+                {notice && (
+                    <p role="status" className="bg-green-50 text-green-800 text-sm rounded p-3 mb-4">
+                        {notice}
+                    </p>
+                )}
                 {error && (
                     <p role="alert" className="bg-red-50 text-primary text-sm rounded p-3 mb-4">
                         {error}

@@ -23,6 +23,7 @@ import CalendarEventNew from "./pages/CalendarEventNew";
 import CalendarEventEdit from "./pages/CalendarEventEdit";
 import Reports from "./pages/Reports";
 import Employees from "./pages/Employees";
+import Account from "./pages/Account";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 
@@ -55,6 +56,7 @@ function App() {
                                 <Route path="/calendar/:id/edit" element={<CalendarEventEdit />} />
                                 <Route path="/reports" element={<Reports />} />
                                 <Route path="/employees" element={<Employees />} />
+                                <Route path="/account" element={<Account />} />
                             </Route>
                             <Route path="*" element={<NotFound />} />
                         </Route>

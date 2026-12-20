@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { getPageTitle } from "../config/navItems";
 
@@ -11,14 +11,14 @@ function Header() {
         <header className="bg-dark text-white flex items-center justify-between px-6 py-4 border-b border-dark-soft">
             <h2 className="text-lg font-semibold">{getPageTitle(pathname)}</h2>
             <div className="flex items-center gap-4">
-                <div className="text-right text-sm leading-tight">
+                <Link to="/account" title="Account settings" className="text-right text-sm leading-tight hover:underline">
                     <p className="font-medium">
                         {user.first_name} {user.last_name}
                     </p>
                     <p className="text-gray-400 capitalize">{user.role.replace("_", " ")}</p>
-                </div>
+                </Link>
                 <button
-                    onClick={logout}
+                    onClick={() => logout()}
                     className="bg-primary hover:bg-primary-hover text-white rounded px-3 py-1.5 text-sm font-medium"
                 >
                     Log out

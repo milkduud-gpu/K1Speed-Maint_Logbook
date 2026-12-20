@@ -24,6 +24,8 @@ export function findNavItem(pathname) {
 
 // Header title for a URL.
 export function getPageTitle(pathname) {
+    // The account page is reached from the header, not the sidebar.
+    if (pathname === "/account") return "Account";
     const match = findNavItem(pathname);
     return match ? match.label : "K1 Speed";
 }
