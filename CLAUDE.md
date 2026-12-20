@@ -172,6 +172,6 @@ Approved colors:
 ## Current Development Status
 - Backend (all nine Django apps) is implemented: auth, karts, maintenance logs, tasks, calendar, photos, dashboard, reports.
 - Backend authentication tests passed (147/147 in user_app). Comprehensive backend testing of other apps is deferred until after the frontend.
-- Phase 9 (React frontend) is in progress. The frontend is still a stub (login and dashboard placeholders).
-- Current step: documentation and design setup (CLAUDE.md, skills, DESIGN.md, FRONTEND_PLAN.md).
+- Phase 9 (React frontend): frontend phases 1 to 11 are done and tested by hand in a browser (login and register, dashboard, karts, maintenance logs, photos, tasks, calendar, reports, employees, account). Automated frontend tests are not written.
+- Current step: frontend Phase 12 (polish and verification): docs refresh, manual test checklist, small cleanups, final browser pass.
 - AWS deployment and production security hardening are deferred to Phase 12.

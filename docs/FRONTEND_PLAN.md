@@ -1,11 +1,13 @@
-# Frontend Plan (Phase 9)
+# Frontend Plan (Phase 9: React frontend)
 
 Rules: one phase at a time, wait for approval between phases, no invented endpoints or fields, no backend changes without discussion,
 ask before installing dependencies, committing or pushing. Anything not manually tested stays marked "unverified".
 
 ## Current state
-Vite + React 19 + Tailwind 4 + Axios + React Router 7 installed. Only placeholder Login and Dashboard pages exist.
-Axios client at `src/api/axios.js` (baseURL `/api/v1/`, no auth yet). Vite proxies `/api` to the backend.
+Phases 1 to 11 are done (see Status below); Phase 12 (polish and verification) is in progress.
+Vite + React 19 + Tailwind 4 + Axios + React Router 7. Pages exist for login, register, dashboard, karts, maintenance logs (with photos),
+tasks, calendar, reports, employees and account. Axios client at `src/api/axios.js` (baseURL `/api/v1/`, JWT with refresh on 401).
+Vite proxies `/api` to the backend. Automated frontend tests have not been written; every phase was tested by hand in a browser.
 
 ## Backend API (base `/api/v1/`, JWT Bearer, plain JSON lists, no pagination)
 - auth/: register (public), login, token/refresh, logout, account (GET/PATCH), account/password (POST).

@@ -1,16 +1,23 @@
-# React + Vite
+# K1 Speed Maintenance Logbook: Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React 19, Vite, Tailwind CSS 4, Axios and React Router 7. Desktop-first.
 
-Currently, two official plugins are available:
+## Folders (in `src`)
+- `pages/`: one file per screen.
+- `components/`: shared pieces (forms, badges, layout, action panels).
+- `hooks/`: data loading hooks (loading, error and retry).
+- `config/`: navigation items and fixed values that mirror the backend choices.
+- `context/`: `AuthContext` (login, logout, current user).
+- `routes/`: protected and role-based routes.
+- `api/axios.js`: the Axios client, token refresh and `parseApiError`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Commands
+- `npm run dev`: dev server on port 5173. It proxies `/api` to the backend.
+- `npm run lint`: Oxlint.
+- `npm run build`: production build.
 
-## React Compiler
+Normally the app runs through Docker Compose from the project root (see the main README).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Rules
+- Hiding buttons by role is only a convenience. The backend enforces every permission.
+- The visual rules are in `docs/design/DESIGN.md` and the phase plan is in `docs/FRONTEND_PLAN.md`.
