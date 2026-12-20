@@ -2,8 +2,8 @@ from .models import User
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.db import IntegrityError, transaction
-from .serializers import EmployeeApprovalSerializer, EmployeeRoleSerializer, RegisterSerializer, EmployeeSerializer, AccountSerializer, PasswordChangeSerializer, LoginSerializer
-from .permissions import IsManager, IsApprovedEmployee
+from .serializers import EmployeeApprovalSerializer, EmployeeRoleSerializer, RegisterSerializer, EmployeeSerializer, AccountSerializer, PasswordChangeSerializer, LoginSerializer, AssignableEmployeeSerializer
+from .permissions import IsManager, IsApprovedEmployee, IsHeadMechanic
 from .throttles import RegisterThrottle, LoginThrottle, TokenRefreshThrottle, PasswordChangeThrottle
 from rest_framework import status as s
 from rest_framework.views import APIView
@@ -161,6 +161,24 @@ def lock_employee_management_users(request, employee_id):
     request.user = users[request.user.id]
 
     return users.get(employee_id)
+
+
+class AssignableEmployees(APIView):
+    # Head mechanics assign tasks but cannot use the manager-only employee list.
+    # This returns only people a task can be assigned to, with no account status or approval details.
+    permission_classes = [IsHeadMechanic]
+
+    def get(self, request):
+        employees = User.objects.filter(
+            is_active=True,
+            account_status="approved",
+            role__in=["mechanic", "head_mechanic"],
+        ).order_by("first_name", "last_name", "id")
+
+        return Response(
+            AssignableEmployeeSerializer(employees, many=True).data,
+            status=s.HTTP_200_OK,
+        )
 
 
 class EmployeeApproval(APIView):

@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import Register, Login, TokenRefresh, Logout, Employees, EmployeeApproval, EmployeeRole, EmployeeDeactivate, Account, PasswordChange
+from .views import Register, Login, TokenRefresh, Logout, Employees, AssignableEmployees, EmployeeApproval, EmployeeRole, EmployeeDeactivate, Account, PasswordChange
 
 
 urlpatterns = [
@@ -7,6 +7,7 @@ urlpatterns = [
     path("login/", Login.as_view(), name="token_obtain_pair"),
     path("logout/", Logout.as_view(), name="logout"),
     path("employees/", Employees.as_view(), name="employees"),
+    path("employees/assignable/", AssignableEmployees.as_view(), name="assignable_employees"),
     path("employees/<int:employee_id>/approval/",EmployeeApproval.as_view(), name="employee_approval"),
     path("employees/<int:employee_id>/role/",EmployeeRole.as_view(),name="employee_role"),
     path("employees/<int:employee_id>/deactivate/",EmployeeDeactivate.as_view(),name="employee_deactivate"),

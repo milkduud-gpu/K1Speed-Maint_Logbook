@@ -29,7 +29,8 @@ class RegisterSerializer(serializers.ModelSerializer):
     validators=[
         UniqueValidator(
             queryset=User.objects.all(),
-            lookup="iexact"
+            lookup="iexact",
+            message="A user with this email already exists."
         )
     ]
 )
@@ -123,7 +124,8 @@ class AccountSerializer(serializers.ModelSerializer):
         validators=[
             UniqueValidator(
                 queryset=User.objects.all(),
-                lookup="iexact"
+                lookup="iexact",
+            message="A user with this email already exists."
             )
         ]
     )
@@ -225,3 +227,19 @@ class PasswordChangeSerializer(serializers.Serializer):
         validate_password(data["new_password"], user=user)
 
         return data
+
+
+
+class AssignableEmployeeSerializer(serializers.ModelSerializer):
+    """Minimal employee info for task assignment dropdowns."""
+
+    class Meta:
+        model = User
+        fields = [
+            "id",
+            "first_name",
+            "last_name",
+            "email",
+            "role",
+        ]
+        read_only_fields = fields

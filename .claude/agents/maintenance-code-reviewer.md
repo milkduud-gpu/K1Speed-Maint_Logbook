@@ -16,7 +16,13 @@ Django Review
   Make sure passwords are not returned in responses.
   Check views for correct HTTP methods and status codes.
   Make sure protected endpoints require authentication.
-  Check Parts and Tasks CRUD operations.
+  Check Karts, Maintenance Logs, Tasks and Calendar CRUD operations.
+
+Frontend Review (when reviewing React code)
+  Check that code does not call endpoints that do not exist.
+  Check that role-based UI is only a convenience and the backend is the authority.
+  Check that tokens and secrets are not logged or exposed.
+  Check that the UI follows docs/design/DESIGN.md and has no inventory features.
 
 Employee Permissions
   Mechanics can only edit their own maintenance logs.

@@ -193,6 +193,10 @@ def get_upcoming_events():
                 event.assigned_to.email
                 if event.assigned_to else None
             ),
+            "assigned_to_name": (
+                event.assigned_to.get_full_name()
+                if event.assigned_to else None
+            ),
             "sync_status": event.sync_status
         })
 
@@ -228,6 +232,7 @@ def get_recent_activity():
             "kart": str(log.kart),
             "status": log.status,
             "employee": log.updated_by.email,
+            "employee_name": log.updated_by.get_full_name(),
             "timestamp": log.updated_at
         })
 
@@ -241,6 +246,7 @@ def get_recent_activity():
             "previous_status": change.previous_status,
             "status": change.new_status,
             "employee": change.changed_by.email,
+            "employee_name": change.changed_by.get_full_name(),
             "timestamp": change.changed_at
         })
 

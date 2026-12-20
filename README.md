@@ -64,11 +64,30 @@ Used to upload, store, and retrieve kart and maintenance photos.
 
 ## Development Status
 
-Currently under development as a full-stack personal project.
+Currently under development as a full-stack student capstone project.
+
+- Backend: all nine Django apps are implemented. Authentication tests pass (147/147 in `user_app`); tests for the other apps are deferred.
+- Frontend: all screens are built (login and register, dashboard, karts, maintenance logs with photos, tasks, calendar, reports with CSV export, employee management, account settings). Each was tested by hand in a browser; automated frontend tests are not written yet.
+- Deferred: AWS deployment, HTTPS and production security hardening (project Phase 12, see the security sections below).
 
 ## Local Installation
 
-Setup instructions will be added once the Docker Compose configuration is complete.
+Requires Docker and Docker Compose.
+
+1. Create a `.env` file from the project's `.env.example` and fill in the values. Never commit `.env`.
+2. Start the services: `docker compose up -d` (services: `nginx`, `db`, `backend`, `frontend`, `cache`).
+3. Open the app at http://localhost (through nginx) or http://localhost:5173 (the Vite dev server, which proxies `/api` to the backend on port 8000).
+4. New employees register on the site and stay pending until a manager approves them. Create the first manager account from the Django shell (`docker compose exec backend python manage.py shell`).
+
+Frontend checks, from the `frontend` folder: `npm run lint` and `npm run build`.
+
+Backend tests (authentication, 147 tests), with the stack running. The test settings give the tests their own cache; without them every test fails on purpose:
+
+```
+docker compose exec backend python manage.py test user_app --settings=config.test_settings
+```
+
+The frontend has no automated tests. What was checked by hand, and what was not, is listed in `docs/MANUAL_TEST_CHECKLIST.md`.
 
 ## Security
 
@@ -184,3 +203,15 @@ The automated tests were executed by the developer
 to verify the authentication and authorization system.
 
 Test results: 147/147 passed.
+
+Frontend code in `frontend/src` (pages, components, configuration and
+Axios setup), including the Phase 10 Reports page and CSV download and the Phase 11
+Employees and Account pages,
+was written with AI assistance, following the approved wireframe and
+the implemented backend. Each frontend phase was checked manually in a
+browser by the developer and with browser automation (Playwright)
+against the running backend, including a final pass over every screen
+and role in Phase 12 (the results are in `docs/MANUAL_TEST_CHECKLIST.md`).
+Automated frontend tests have not been written yet. AI also helped fix the
+problems that final pass found, including one small backend change (the
+duplicate email message).

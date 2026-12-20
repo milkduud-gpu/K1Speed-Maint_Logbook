@@ -24,6 +24,11 @@ class KartSerializer(serializers.ModelSerializer):
         read_only=True
     )
 
+    created_by_name = serializers.CharField(
+        source="created_by.get_full_name",
+        read_only=True
+    )
+
     class Meta:
         model = Kart
 
@@ -40,6 +45,7 @@ class KartSerializer(serializers.ModelSerializer):
             "is_archived",
             "created_by",
             "created_by_email",
+            "created_by_name",
             "created_at",
             "updated_at",
         ]
@@ -84,6 +90,11 @@ class KartStatusHistorySerializer(serializers.ModelSerializer):
         read_only=True
     )
 
+    changed_by_name = serializers.CharField(
+        source="changed_by.get_full_name",
+        read_only=True
+    )
+
     class Meta:
         model = KartStatusHistory
 
@@ -96,6 +107,7 @@ class KartStatusHistorySerializer(serializers.ModelSerializer):
             "new_status_display",
             "changed_by",
             "changed_by_email",
+            "changed_by_name",
             "reason",
             "changed_at",
         ]
